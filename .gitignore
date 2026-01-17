@@ -1,0 +1,34 @@
+# Secrets - NEVER commit these
+secrets/
+.env
+*.key
+*.pem
+*.crt
+
+# Data volumes - too large for git
+data/
+
+# Local overrides
+docker-compose.override.yml
+
+# Cloudflare tunnel credentials
+config/cloudflared/*.json
+
+# Authelia secrets
+config/authelia/users_database.yml
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+logs/
+*.log
+
+# Backup files
+*.bak
+backups/

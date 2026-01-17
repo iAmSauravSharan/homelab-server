@@ -1,0 +1,28 @@
+# =============================================================================
+# AUTHELIA USERS DATABASE
+# =============================================================================
+# Copy this file to users_database.yml and update with your credentials
+# 
+# Generate password hash:
+#   docker run --rm authelia/authelia:latest authelia crypto hash generate argon2 --password 'YOUR_PASSWORD'
+#
+# NEVER commit users_database.yml to git!
+# =============================================================================
+
+users:
+  admin:
+    displayname: "Administrator"
+    # Generate this hash using the command above
+    password: "$argon2id$v=19$m=65536,t=3,p=4$REPLACE_WITH_YOUR_HASH"
+    email: your_email@example.com
+    groups:
+      - admins
+      - users
+
+# Add more users as needed:
+#  john:
+#    displayname: "John Doe"
+#    password: "$argon2id$v=19$m=65536,t=3,p=4$..."
+#    email: john@example.com
+#    groups:
+#      - users

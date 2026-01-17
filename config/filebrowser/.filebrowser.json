@@ -1,0 +1,19 @@
+{
+  "port": 80,
+  "baseURL": "",
+  "address": "",
+  "log": "stdout",
+  "database": "/database/filebrowser.db",
+  "root": "/srv",
+  "auth": {
+    "method": "noauth"
+  },
+  "branding": {
+    "name": "Homelab Files",
+    "files": "",
+    "disableExternal": false
+  },
+  "commands": [],
+  "shell": "",
+  "rules": []
+}

@@ -1,0 +1,129 @@
+# =============================================================================
+# AUTHELIA CONFIGURATION
+# =============================================================================
+# Two-Factor Authentication Gateway
+# Docs: https://www.authelia.com/configuration/
+# =============================================================================
+
+# Theme
+theme: dark
+
+# Server configuration
+server:
+  host: 0.0.0.0
+  port: 9091
+  path: ""
+  read_buffer_size: 4096
+  write_buffer_size: 4096
+  enable_pprof: false
+  enable_expvars: false
+  disable_healthcheck: false
+
+# Logging
+log:
+  level: info
+  format: json
+
+# TOTP (Time-based One-Time Password) - Authenticator apps
+totp:
+  disable: false
+  issuer: homelab.yourdomain.com
+  algorithm: sha1
+  digits: 6
+  period: 30
+  skew: 1
+  secret_size: 32
+
+# WebAuthn (Security Keys, Passkeys)
+webauthn:
+  disable: false
+  display_name: Homelab Server
+  attestation_conveyance_preference: indirect
+  user_verification: preferred
+  timeout: 60s
+
+# Authentication backend - File based
+authentication_backend:
+  password_reset:
+    disable: false
+  refresh_interval: 5m
+  file:
+    path: /config/users_database.yml
+    watch: true
+    password:
+      algorithm: argon2id
+      iterations: 3
+      memory: 65536
+      parallelism: 4
+      key_length: 32
+      salt_length: 16
+
+# Access control - Define policies
+access_control:
+  default_policy: deny
+  
+  rules:
+    # Auth endpoints must be accessible
+    # ⚠️ REPLACE yourdomain.com with your actual domain
+    - domain: "auth.homelab.yourdomain.com"
+      policy: bypass
+
+    # Homepage - require 2FA
+    - domain: "homelab.yourdomain.com"
+      policy: two_factor
+
+    # All other subdomains require 2FA
+    - domain: "*.homelab.yourdomain.com"
+      policy: two_factor
+
+# Session configuration
+session:
+  name: authelia_session
+  # ⚠️ REPLACE yourdomain.com with your actual domain
+  domain: homelab.yourdomain.com
+  same_site: lax
+  expiration: 12h
+  inactivity: 45m
+  remember_me_duration: 1M
+  
+  redis:
+    host: redis
+    port: 6379
+    password: ${REDIS_PASSWORD}
+    database_index: 0
+
+# Regulation - Brute force protection
+regulation:
+  max_retries: 3
+  find_time: 2m
+  ban_time: 5m
+
+# Storage - SQLite (you can switch to PostgreSQL for production)
+storage:
+  encryption_key: ${AUTHELIA_STORAGE_ENCRYPTION_KEY}
+  local:
+    path: /data/db.sqlite3
+
+# Notifier - Email notifications
+notifier:
+  disable_startup_check: false
+  smtp:
+    host: ${AUTHELIA_NOTIFIER_SMTP_HOST}
+    port: ${AUTHELIA_NOTIFIER_SMTP_PORT}
+    timeout: 5s
+    username: ${AUTHELIA_NOTIFIER_SMTP_USERNAME}
+    password: ${AUTHELIA_NOTIFIER_SMTP_PASSWORD}
+    sender: ${AUTHELIA_NOTIFIER_SMTP_SENDER}
+    identifier: localhost
+    subject: "[Homelab] {title}"
+    startup_check_address: test@authelia.com
+    disable_require_tls: false
+    disable_html_emails: false
+    tls:
+      skip_verify: false
+      minimum_version: TLS1.2
+
+# Identity providers (optional - for SSO)
+# identity_providers:
+#   oidc:
+#     # Configure if you want SSO

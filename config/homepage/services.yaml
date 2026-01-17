@@ -1,0 +1,54 @@
+# Homepage services configuration
+---
+- Infrastructure:
+    - Traefik:
+        icon: traefik.png
+        href: https://traefik.homelab.yourdomain.com
+        description: Reverse Proxy & Load Balancer
+        siteMonitor: http://traefik:80
+        
+    - Portainer:
+        icon: portainer.png
+        href: https://portainer.homelab.yourdomain.com
+        description: Docker Management
+        siteMonitor: http://portainer:9000
+
+    - PostgreSQL:
+        icon: postgres.png
+        description: Database Server
+        siteMonitor: http://postgres:5432
+
+    - Redis:
+        icon: redis.png
+        description: Cache & Sessions
+
+- Services:
+    - Gitea:
+        icon: gitea.png
+        href: https://git.homelab.yourdomain.com
+        description: Git Server
+        siteMonitor: http://gitea:3000
+
+    - FileBrowser:
+        icon: filebrowser.png
+        href: https://files.homelab.yourdomain.com
+        description: File Manager
+        siteMonitor: http://filebrowser:80
+
+    - Authelia:
+        icon: authelia.png
+        href: https://auth.homelab.yourdomain.com
+        description: 2FA Authentication
+        siteMonitor: http://authelia:9091
+
+- Monitoring:
+    - Uptime Kuma:
+        icon: uptime-kuma.png
+        href: https://status.homelab.yourdomain.com
+        description: Service Monitoring
+        siteMonitor: http://uptime-kuma:3001
+
+    - Cloudflare:
+        icon: cloudflare.png
+        href: https://dash.cloudflare.com
+        description: Tunnel & DNS

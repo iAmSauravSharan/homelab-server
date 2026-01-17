@@ -1,0 +1,4 @@
+# Homepage Docker integration
+---
+local:
+  socket: /var/run/docker.sock

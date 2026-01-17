@@ -1,0 +1,25 @@
+# Homepage settings
+title: Homelab Dashboard
+description: My Home Server
+
+background:
+  image: https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1920
+  blur: sm
+  saturate: 75
+  brightness: 50
+  opacity: 50
+
+theme: dark
+color: slate
+
+headerStyle: clean
+layout:
+  Infrastructure:
+    style: row
+    columns: 4
+  Services:
+    style: row
+    columns: 3
+  Monitoring:
+    style: row
+    columns: 2
